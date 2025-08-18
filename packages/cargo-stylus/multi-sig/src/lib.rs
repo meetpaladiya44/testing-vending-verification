@@ -1,3 +1,4 @@
+use stylus_cache_sdk::{is_contract_cacheable};
 // Allow `cargo stylus export-abi` to generate a main function.
 #![cfg_attr(not(feature = "export-abi"), no_main)]
 extern crate alloc;
@@ -208,8 +209,8 @@ impl MultiSig {
         }
     }
 
-    // The `confirm_transaction` method confirms a transaction.
-    pub fn confirm_transaction(&mut self, tx_index: U256) -> Result<(), MultiSigError> {
+    // The `confirm_transaction_testing_automation` method confirms a transaction.
+    pub fn confirm_transaction_testing_automation(&mut self, tx_index: U256) -> Result<(), MultiSigError> {
         // The sender must be an owner.
         if !self.is_owner.get(msg::sender()) {
             return Err(MultiSigError::NotOwner(NotOwner{}));
@@ -331,4 +332,9 @@ impl MultiSig {
         }
         Ok(owners_vec)
     }
+    #[public]
+    pub fn is_cacheable(&self) -> bool {
+        is_contract_cacheable()
+    }
+
 }
