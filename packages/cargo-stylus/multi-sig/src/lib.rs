@@ -6,7 +6,6 @@ extern crate alloc;
 use stylus_sdk::{contract, evm, msg, prelude::*, call::{Call, call}, alloy_primitives::{Address, U256}, abi::Bytes};
 use alloy_sol_types::sol;
 
-
 // Define some events using the Solidity ABI.
 sol! {
     event Deposit(address indexed sender, uint256 amount, uint256 balance);
