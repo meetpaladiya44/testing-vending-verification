@@ -1,4 +1,4 @@
-use stylus_cache_sdk::{is_contract_cacheable};
+
 // Allow `cargo stylus export-abi` to generate a main function.
 #![cfg_attr(not(feature = "export-abi"), no_main)]
 extern crate alloc;
@@ -332,9 +332,4 @@ impl MultiSig {
         }
         Ok(owners_vec)
     }
-    #[public]
-    pub fn is_cacheable(&self) -> bool {
-        is_contract_cacheable()
-    }
-
 }
